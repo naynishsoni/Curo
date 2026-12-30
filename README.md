@@ -1,5 +1,9 @@
 # Curo
 
+[Live site](https://curo-kappa.vercel.app) · [Interactive demo](https://curo-kappa.vercel.app/demo/)
+
+The public demo uses fictional examples. Try the checklist. AI chat, predictions and account features are disabled.
+
 A Django prototype that combines a task tracker, Gemini chat and two machine learning demos in one interface.
 
 ## Explore the code
