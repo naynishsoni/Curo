@@ -1,0 +1,11 @@
+Django>=5.1,<6
+python-dotenv
+google-generativeai
+google-auth
+requests
+certifi
+cryptography
+djangorestframework
+twilio
+numpy
+scikit-learn==1.6.1
