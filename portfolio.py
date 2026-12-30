@@ -1,3 +1,4 @@
+import member
 from django.db import connection
 from django.shortcuts import render
 from django.urls import path
@@ -20,5 +21,5 @@ def demo(request):
     return render(request, "portfolio.html", {"tasks": tasks, "live": connection.vendor == "postgresql"})
 
 
-urlpatterns = [path("", home, name="home"), path("demo/", demo)]
-urlpatterns += [path("demo/", demo, name=label) for label in ['chat_room', 'profile']]
+urlpatterns = [path("account/", member.page), path("api/member", member.api), path("", home, name="home"), path("demo/", demo)]
+urlpatterns += [path("account/", member.page, name=label) for label in ['chat_room', 'profile']]

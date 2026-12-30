@@ -1,8 +1,8 @@
 # Curo
 
-[Live site](https://curo-kappa.vercel.app) · [Interactive demo](https://curo-kappa.vercel.app/demo/)
+[Live site](https://curo-kappa.vercel.app) · [Interactive demo](https://curo-kappa.vercel.app/demo/) · [Account](https://curo-kappa.vercel.app/account/)
 
-The public demo uses fictional examples. Try the checklist. AI chat, predictions and account features are disabled.
+The public demo reads fictional samples. Try the two classifiers on fictional inputs. Sign in to save daily tasks or request a routine tip. The coach uses Gemini when configured and otherwise requests the free Nemotron model through Vercel. Model labels are for software testing only.
 
 A Django prototype that combines a task tracker, Gemini chat and two machine learning demos in one interface.
 
@@ -41,4 +41,6 @@ Import this repository with the Django preset. Use Python 3.12 and set a unique 
 
 Run `python manage.py migrate` from a trusted environment with the deployment settings and database selected before serving traffic. Vercel collects static assets automatically. Use external storage for persistent uploads. Use sample data only.
 
-Without the full application's DATABASE_URL on Vercel, only the public homepage and a sample interaction at /demo/ are available. No accounts or personal records are stored.
+### Portfolio accounts
+
+The account page uses Neon Auth email codes for registration and sign-in. Use fictional records only. For a separate deployment, replace the origin and auth URL in `member.py` and register the origin with your own Neon Auth instance. Set a unique random `MEMBER_SIGNING_KEY` and a separate `MEMBER_DATABASE_URL` as sensitive server variables. Use a PostgreSQL role with schema usage and SELECT, INSERT, UPDATE and DELETE only on `member_area.state`. The table needs `owner_id text primary key`, `payload jsonb not null` and `updated_at timestamptz not null default now()`.
