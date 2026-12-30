@@ -1,10 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curo | Portfolio demo</title>
 <style>body{margin:10vh auto;max-width:640px;padding:24px;font:17px/1.6 system-ui;color:#19253d;background:#f6f8fc}h1{line-height:1.15}a{color:#3744af}nav{display:flex;gap:12px}nav a,section{padding:12px 20px;background:white;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}.active{background:#3744af;color:white}label{cursor:pointer}input{accent-color:#3744af}p{color:#50617a}</style>
-<a href="/">← Curo</a> · Portfolio demo
+<a href="/">← Curo</a> · Portfolio demo{% if live %} · PostgreSQL{% endif %}
 <h1>Your daily checklist</h1><p>Try Curo’s task tracker with a sample day. Changes stay on this page and reset when you reload.</p>
-<section><label><input type="checkbox"> Take a screen break</label></section>
-<section><label><input type="checkbox"> Plan tomorrow’s tasks</label></section>
-<section><label><input type="checkbox"> Update your journal</label></section>
-<p id="progress" aria-live="polite">0 of 3 completed</p>
-<script>document.onchange=()=>document.getElementById('progress').textContent=document.querySelectorAll('input:checked').length+' of 3 completed'</script>
+{% for task in tasks %}<section><label><input type="checkbox"> {{ task }}</label></section>{% endfor %}
+<p id="progress" aria-live="polite">0 of {{ tasks|length }} completed</p>
+<script>document.onchange=()=>document.getElementById('progress').textContent=document.querySelectorAll('input:checked').length+' of {{ tasks|length }} completed'</script>
 <p>Accounts, AI chat and health predictions are disabled in this public demo.</p><a href="https://github.com/naynishsoni/Curo">View the source on GitHub</a></html>

@@ -1,3 +1,4 @@
+from django.db import connection
 from django.shortcuts import render
 from django.urls import path
 from django.views.decorators.http import require_safe
@@ -11,7 +12,12 @@ def home(request):
 
 @require_safe
 def demo(request):
-    return render(request, "portfolio.html")
+    tasks = ["Take a screen break", "Plan tomorrow’s tasks", "Update your journal"]
+    if connection.vendor == "postgresql":
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT title FROM portfolio.tasks ORDER BY id")
+            tasks = [row[0] for row in cursor.fetchall()]
+    return render(request, "portfolio.html", {"tasks": tasks, "live": connection.vendor == "postgresql"})
 
 
 urlpatterns = [path("", home, name="home"), path("demo/", demo)]
