@@ -1,33 +1,21 @@
-# 🩺 Curo – Your Personal AI Health Companion
+# Curo
 
-Curo is an intelligent, AI-powered health assistant built with Django, Gemini API, and integrated machine learning models. It offers real-time health guidance, disease risk prediction, mental wellness support, and a personalized to-do system — all within a friendly chatbot interface.
+A Django prototype that combines a task tracker, Gemini chat and two machine learning demos in one interface.
 
----
+## Explore the code
 
-## 🚀 Features
+| Component | Implementation |
+| --- | --- |
+| [Chat and tasks](./chat/views.py) | Routes messages to Gemini or handles commands for adding and completing tasks. |
+| [Prediction demos](./chat/views.py) | Processes numeric inputs for the diabetes and heart disease models. |
+| [Accounts](./accounts) | Handles sign-in, verification and user profiles. |
+| [Templates](./templates) | Renders the chat and account pages. |
 
-- 🧠 **AI-Powered Health Chat** – Get quick, supportive health advice with natural responses.
-- 🩺 **Symptom Analyzer** – Describe your symptoms and receive AI-generated guidance.
-- ❤️ **Disease Predictor** – Predict the risk of diabetes or heart disease using trained ML models.
-- 🌱 **Mental Health Support** – Receive supportive messages and well-being suggestions like journaling or meditation.
-- ✅ **Smart To-Do Tracker** – Add tasks manually or let Curo suggest wellness goals based on your mental state.
-- 📊 **Personalized Health Report** – Generate detailed health reports based on your profile and lifestyle.
+**Demo use only.** The models have not been clinically validated. Use fictional data and keep personal health information out of prompts.
 
----
+## Local setup
 
-## 🛠️ Tech Stack
-
-- **Backend:** Django, Python  
-- **Frontend:** HTML, JS (Django templates)  
-- **AI Integration:** Google Gemini API (Generative AI)  
-- **Machine Learning Models:** Diabetes & Heart Disease (Pickle serialized)  
-- **Database:** Django ORM (default: SQLite / configurable)  
-
----
-
-## Local development
-
-Use Python 3.12 in a virtual environment. Copy `.env.example` to `.env`, set a unique SECRET_KEY and configure test email credentials. Keep the file private.
+Use Python 3.12 in a virtual environment. Copy `.env.example` to `.env` and set `SECRET_KEY`, a stable Fernet key for `ENCRYPTION_KEY` and `GOOGLE_OAUTH_CLIENT_ID` before starting Django.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -35,8 +23,6 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Use fictional records only. No live user database, private uploads or service credentials are included.
+Configure `GEMINI_API_KEY` for chat, Twilio for phone verification and test email credentials for email delivery. Keep `.env` private.
 
-Configure GOOGLE_OAUTH_CLIENT_ID before startup. Provide a Gemini API key for chat, a stable Fernet key for ENCRYPTION_KEY and Twilio settings for phone verification. The included serialized model files are loaded by the application. Only use trusted model files in an isolated environment.
-
-This student prototype is for demonstration only. Its predictions have not been clinically validated and must not be used for diagnosis or treatment.
+The application loads serialized scikit-learn models at startup. Only load trusted model files in an isolated environment.
