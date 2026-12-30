@@ -1,11 +1,12 @@
 Django>=5.1,<6
 python-dotenv
-google-generativeai
+google-genai>=1,<3
 google-auth
 requests
 certifi
 cryptography
 djangorestframework
-twilio
 numpy
 scikit-learn==1.6.1
+dj-database-url
+psycopg[binary]

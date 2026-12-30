@@ -10,7 +10,12 @@ from django.core.mail.backends.smtp import EmailBackend as DefaultEmailBackend
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Quick-start development settings - unsuitable for production
-SECRET_KEY = os.environ["SECRET_KEY"]
+DEMO = bool(os.getenv("VERCEL") and not os.getenv("DATABASE_URL"))
+if DEMO:
+    from django.core.management.utils import get_random_secret_key
+    SECRET_KEY = get_random_secret_key()
+else:
+    SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.getenv("DEBUG", "0") == "1"
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
@@ -140,7 +145,7 @@ EMAIL_TIMEOUT = 10  # Add timeout for stability
 
 # Google Sign-In settings
 GOOGLE_OAUTH_CLIENT_ID = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "")
-if not GOOGLE_OAUTH_CLIENT_ID:
+if not GOOGLE_OAUTH_CLIENT_ID and not os.getenv("VERCEL"):
     raise ValueError("GOOGLE_OAUTH_CLIENT_ID missing in .env")
 
 SECURE_REFERRER_POLICY = 'no-referrer-when-downgrade'
@@ -150,3 +155,20 @@ SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
 # curo_health/settings.py
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "case_companion/static"]
+
+if os.getenv("VERCEL") and not GOOGLE_OAUTH_CLIENT_ID:
+    GOOGLE_OAUTH_CLIENT_ID = "unconfigured.invalid"
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if os.getenv("VERCEL"):
+    import dj_database_url
+    DEBUG = False
+    ALLOWED_HOSTS = [os.getenv(k) for k in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL", "PUBLIC_HOST") if os.getenv(k)]
+    CSRF_TRUSTED_ORIGINS = ["https://" + host for host in ALLOWED_HOSTS]
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE = True
+    if DEMO:
+        ROOT_URLCONF = "portfolio"
+        DATABASES["default"]["NAME"] = ":memory:"
+    else:
+        DATABASES["default"] = dj_database_url.parse(os.environ["DATABASE_URL"], ssl_require=True)

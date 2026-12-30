@@ -3,7 +3,7 @@ import pickle
 from datetime import date, datetime, timedelta
 
 import numpy as np
-import google.generativeai as genai
+from google import genai
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
@@ -22,28 +22,22 @@ HEART_MODEL = pickle.load(open('case_companion/heart_model.sav', 'rb'))
 # Configure Gemini API
 import os
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-genai.configure(api_key=GEMINI_API_KEY)
-
-GEMINI_MODEL = genai.GenerativeModel(
-    model_name="gemini-1.5-flash",
-    generation_config={
-        "temperature": 1,
-        "top_p": 0.95,
-        "top_k": 40,
-        "max_output_tokens": 1024, # Ensure this is sufficient for your reports
-    }
-)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")
 
 # --- Helper Functions: AI Interactions ---
 
 def _generate_ai_content(prompt: str) -> str:
     """Handles interaction with the Gemini model and returns stripped text."""
     try:
-        response = GEMINI_MODEL.generate_content(prompt)
+        if not GEMINI_API_KEY or not GEMINI_MODEL:
+            return "AI chat is unavailable until a Gemini model and key are configured."
+        with genai.Client(api_key=GEMINI_API_KEY) as client:
+            response = client.models.generate_content(
+                model=GEMINI_MODEL, contents=prompt,
+                config={"temperature": 1, "top_p": 0.95, "top_k": 40, "max_output_tokens": 1024},
+            )
         return response.text.strip()
-    except Exception as e:
-        # Log the error for debugging, but return a user-friendly message
-        print(f"Gemini API error: {e}")
+    except Exception:
         return "Sorry, I'm having trouble connecting right now. Please try again later."
 
 def handle_general_health(message: str) -> str:

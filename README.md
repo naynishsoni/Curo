@@ -23,6 +23,14 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Configure `GEMINI_API_KEY` for chat, Twilio for phone verification and test email credentials for email delivery. Keep `.env` private.
+Configure `GEMINI_API_KEY` and an available `GEMINI_MODEL` for chat and test email credentials for email delivery. Keep `.env` private.
 
 The application loads serialized scikit-learn models at startup. Only load trusted model files in an isolated environment.
+
+## Vercel deployment
+
+Import this repository with the Django preset. Use Python 3.12 and set a unique `SECRET_KEY` and a dedicated PostgreSQL `DATABASE_URL` in the project environment. Configure the service keys in `.env.example` separately. For a custom domain set `PUBLIC_HOST` to its hostname.
+
+Run `python manage.py migrate` from a trusted environment with the deployment settings and database selected before serving traffic. Vercel collects static assets automatically. Use external storage for persistent uploads. Use sample data only.
+
+Without DATABASE_URL on Vercel, only the public homepage and a sample interaction at /demo/ are available. No accounts or personal records are stored.

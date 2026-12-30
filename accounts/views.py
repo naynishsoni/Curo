@@ -12,9 +12,7 @@ from django.views.decorators.csrf import csrf_exempt
 from rest_framework.views import APIView
 from google.oauth2 import id_token
 from google.auth.transport import requests
-from twilio.rest import Client
 from django.conf import settings
-from twilio.base.exceptions import TwilioRestException
 import random
 import uuid
 from django.utils import timezone
@@ -44,7 +42,6 @@ def auth_receiver(request):
             user_data = id_token.verify_oauth2_token(
                 token, requests.Request(), settings.GOOGLE_OAUTH_CLIENT_ID
             )
-            print(f"Google User Data: {user_data}")
             email = user_data['email']
             username = user_data.get('given_name', email.split('@')[0])
             user, created = CustomUser.objects.get_or_create(
@@ -154,7 +151,7 @@ class AuthGoogle(APIView):
     def get_google_user_data(request: HttpRequest):
         token = request.POST['credential']
         return id_token.verify_oauth2_token(
-            token, Requests.Request(), settings.GOOGLE_OAUTH_CLIENT_ID
+            token, requests.Request(), settings.GOOGLE_OAUTH_CLIENT_ID
         )
 
 def profile_view(request):
